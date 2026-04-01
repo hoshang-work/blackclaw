@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.env
+blackclaw-audit.log
+.DS_Store
+node_modules/

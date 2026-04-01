@@ -1,0 +1,41 @@
+version: "1"
+
+global:
+  deny_operations: [DROP, TRUNCATE, ALTER, GRANT, REVOKE, UPDATE, DELETE, CREATE]
+  max_rows: 5000
+  default_table_policy: deny
+
+tables:
+  analytics_events:
+    allow: [SELECT, INSERT]
+    deny_columns: [ip_address, user_agent]
+    row_filter: null
+
+  page_views:
+    allow: [SELECT, INSERT]
+    deny_columns: [ip_address, session_id]
+    row_filter: null
+
+  conversions:
+    allow: [SELECT, INSERT]
+    deny_columns: []
+    row_filter: null
+
+  metrics:
+    allow: [SELECT, INSERT]
+    deny_columns: []
+    row_filter: null
+
+  users:
+    deny_all: true
+
+  payments:
+    deny_all: true
+
+  orders:
+    deny_all: true
+
+audit:
+  enabled: true
+  log_path: ./blackclaw-audit.log
+  log_denied_only: true

@@ -1,0 +1,42 @@
+version: "1"
+
+global:
+  deny_operations: [DROP, TRUNCATE, ALTER, GRANT, REVOKE, CREATE, UPDATE, DELETE]
+  max_rows: 100
+  default_table_policy: deny
+
+tables:
+  users:
+    deny_all: true
+
+  payments:
+    deny_all: true
+
+  sessions:
+    deny_all: true
+
+  auth_tokens:
+    deny_all: true
+
+  products:
+    allow: [SELECT]
+    deny_columns: [cost_price, supplier_id, margin]
+    row_filter: "active = true"
+    max_rows: 50
+
+  orders:
+    allow: [SELECT]
+    deny_columns: [shipping_address, billing_address, phone]
+    row_filter: "created_at > now() - interval '90 days'"
+    max_rows: 50
+
+  analytics_events:
+    allow: [SELECT]
+    deny_columns: [ip_address, user_agent, email, user_id]
+    row_filter: null
+    max_rows: 100
+
+audit:
+  enabled: true
+  log_path: ./blackclaw-audit.log
+  log_denied_only: false
